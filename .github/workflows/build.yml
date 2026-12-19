@@ -19,7 +19,7 @@ jobs:
           gradle-version: 8.9
       - name: Build debug APK
         working-directory: src_project/MultiTimer
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon -PversionCode=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: MultiTimer-debug-apk
